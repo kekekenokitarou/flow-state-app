@@ -3,6 +3,7 @@
 import { auth } from "@/auth"
 import { prisma } from "@/lib/prisma"
 import { HEATMAP_DAYS, RECENT_RECORDS_LIMIT } from "@/constants/app"
+import { toLocalDateKey } from "@/lib/date"
 
 export interface FlowRecord {
   id: string
@@ -23,12 +24,6 @@ export interface FlowRecordsData {
   heatmap: HeatmapDay[]
 }
 
-function toLocalDateKey(d: Date): string {
-  const y = d.getFullYear()
-  const m = String(d.getMonth() + 1).padStart(2, "0")
-  const day = String(d.getDate()).padStart(2, "0")
-  return `${y}-${m}-${day}`
-}
 
 export async function getFlowRecords(): Promise<FlowRecordsData> {
   const session = await auth()
