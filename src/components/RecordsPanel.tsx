@@ -3,24 +3,14 @@
 import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
 import { getFlowRecords, type FlowRecordsData, type HeatmapDay } from "@/actions/getFlowRecords";
+import { toLocalDateKey } from "@/lib/date";
+import { formatDuration } from "@/lib/duration";
 import { HEATMAP_LEVEL_THRESHOLDS } from "@/constants/app";
 
-function formatDuration(seconds: number): string {
-  if (seconds === 0) return "—";
-  const h = Math.floor(seconds / 3600);
-  const m = Math.floor((seconds % 3600) / 60);
-  if (h === 0) return `${m}m`;
-  if (m === 0) return `${h}h`;
-  return `${h}h ${m}m`;
-}
 
 function formatDate(isoString: string): string {
   const d = new Date(isoString);
   return `${d.getMonth() + 1}/${d.getDate()}`;
-}
-
-function toLocalDateKey(d: Date): string {
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 }
 
 // ───────────────────────────────────────────────
